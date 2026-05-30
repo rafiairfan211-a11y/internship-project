@@ -38,7 +38,7 @@ if __name__ == "__main__":
     top_product = df['Product'].value_counts().idxmax()
 
     # Bar Chart
-    df['Product'].value_counts().head(10).plot(kind='bar')
+    df['Product'].value_counts().head(10).plot(kind='bar', color='cyan',edgecolor='black')
     plt.title("Top Selling Products")
     plt.xlabel("Products")
     plt.ylabel("Count")
@@ -55,6 +55,7 @@ if __name__ == "__main__":
     # Pie Chart
     df['PaymentMethod'].value_counts().plot(
         kind='pie',
+        wedgeprops={'edgecolor': 'black'},
         autopct='%1.1f%%'
     )
     plt.title("Payment Methods")
@@ -62,7 +63,7 @@ if __name__ == "__main__":
     plt.show()
 
     # Histogram
-    plt.hist(df['TotalPrice'], bins=20, edgecolor='black')
+    plt.hist(df['TotalPrice'], bins=20,color='lime', edgecolor='black')
     plt.title("Distribution of TotalPrice")
     plt.xlabel("TotalPrice")
     plt.ylabel("Frequency")
